@@ -1,50 +1,39 @@
-# 以下為Computer Graphics的解說
-   ##### 可以點選 [這裡](https://yuyeh.github.io/ComputerGraphics/index.html) 跳轉到預覽頁面。
-   ###### 如有任何問題，請發送信件到此信箱: kevinyytsai12@gmail.com
-   
-   各項狀態:&nbsp;&nbsp;✅:已完成&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 🔄:待補中
-   
- * ✅ [Time-based animation, button](https://yuyeh.github.io/ComputerGraphicsw/Clock.html)
- 
- * ✅ [Hierarchical model, Cannonball](https://yuyeh.github.io/ComputerGraphics/Tank.html)
- 
- * ✅ [OBJ model, Kinematic Drive, Rectangle-Circle Intersection, Dual Viewports](https://yuyeh.github.io/ComputerGraphics/Car.html)
- * ✅ [Class, Raycaster, Shadow Map](https://yuyeh.github.io/ComputerGraphics/Shadowmap.html)
+# Computer Graphics & WebGL Rendering Lab
 
-* ✅ [Basic GLSL example: coordinate vs shading (with select/option)](https://yuyeh.github.io/ComputerGraphics/BasicGLSLExample.html)
+本專案專注於 **3D 渲染管線**、**底層 Shader 演算法** 與 **幾何碰撞偵測** 的實踐與探索。
 
-* ✅ [Class, Raycaster, Shadow Map](https://yuyeh.github.io/ComputerGraphics/GLSLInTeapotClass.html)
+🔗 [**作品集預覽 (GitHub Pages)** ](https://yuyeh.github.io/ComputerGraphics/index.html)
 
-#### Time-based animation, button
+---
 
-Time-based animation 主要是模擬一般鐘錶、石英錶以及扇形時鐘的運作，在進入到 Clock animation畫面時，上方兩顆按鈕分別為時鐘的啟動與暫停，以及時鐘種類切換。此外，可藉由按住不放移動視角，或者轉動滑鼠滾輪切換遠近的方式去觀察時鐘的運行，至於時鐘以及背景顏色的搭配，則是參考 [這裡](https://www.beforafter.org/blog/2016/50-color-combinations) 進行配色。
+## 🚀 技術亮點 (Technical Highlights)
 
+* **物理與幾何演算法**: 實作階層式建模 (Hierarchical Modeling) 與 Rectangle-Circle 碰撞判定。
+* **著色器開發**: 實作 Gooch Shading (NPR) 與三種座標系（Object/World/Eye）的轉換運算。
+* **空間互動**: 應用 Raycaster 進行 3D 空間拾取與動態物件生命週期管理。
 
-#### Hierarchical model, Cannonball
+---
 
-Hierarchical model 簡單來說就是模擬一台戰車的一些基本動作，[W] 和 [S] 分別是戰車的前進以及後退，[A] 和 [D]控制車身的轉動，[J] 和 [L] 控制炮塔的轉動，[I] 和 [K] 控制大砲的仰角 ，最後空白建 [SPACE] 是發射大砲，進入到 Tank的畫面時，畫面上發會有兩顆按鈕，左方的start按鈕按下去後可以在 x = 100 或 -100 這兩邊生成標靶，此時記得遵守規則，只能在    x = 0 這一條線上進行移動，調整砲台方向以及大砲仰角，確定後按下空白鍵發射砲彈，打中標靶後標靶會消失並隨機再生成一個標靶，若是覺得場地太亂，可以點選畫面上方的clear，點下去後會自動清除畫面上的標靶以及所有砲彈。
+## 📂 作品導覽 (Project Gallery)
 
+| 技術專題 | 包含項目與技術重點 | 預覽 |
+| :--- | :--- | :--- |
+| **物理建模與動力學** | **Tank Battle / Clock**: 階層建模、Time-based 動畫、彈道運動計算 | ![Tank](gifs/tank.gif) |
+| **運動學與碰撞偵測** | **Smart Car**: Kinematic Drive (運動學驅動)、幾何碰撞演算法 | ![Car](gifs/car.gif) |
+| **進階著色器實作** | **GLSL Exploration**: 自定義 Shader、座標空間變換、Per-vertex/pixel 運算對比 | ![GLSL](gifs/BasicGLSL.gif) |
+| **互動光影與 OOP** | **Shadow Map / Dynamic Teapots**: 陰影映射、Raycaster 互動、物件生命週期管理 | ![Shadow](gifs/Shadowmap.gif) |
 
-#### OBJ model, Kinematic Drive, Rectangle-Circle Intersection, Dual Viewports
+---
 
-駕駛&碰撞偵測 主要是模擬一般車子在路上行駛(車子需載入 OBJ model )，撞到障礙物後會停下來，還要能自己將車輛駛出，在進入到 Car.html 時，車子最初會以初速 5 的速度向+x軸行駛，[方向鍵上:up] 可以使車子加速、[方向鍵:down] 可以使車子減速，減到一定程度可以使車子倒退、[方向鍵:left] 可以使車子向左彎，[方向鍵:right] 則是可以使車子向右彎，撞到障礙物時車子會停止，此時可以轉動方向，直到偵測結果為未碰撞即可繼續行駛。
+## 📈 未來優化方向 (Future Roadmap)
 
-#### Class, Raycaster, Shadow Map
+為了持續提升專案品質，預計規劃以下技術改進：
+- [ ] **架構現代化**: 計畫將核心邏輯從 HTML 抽離並封裝為 ES Modules (ESM)，提升程式碼複用性與可維護性。
+- [ ] **渲染效能優化**: 計畫導入 `InstancedMesh` 減少重複物件的渲染開銷 (Draw Calls)。
+- [ ] **資源管理優化**: 優化 3D 模型加載流程，將 OBJ 轉換為壓縮後的 `.glb` 格式以提升載入速度。
 
-基本上此 Shadow Map 主要是模擬房間內書桌以及一些相關事物的模擬，書桌靠右邊有一個遙控器，上方按鈕控制室內的燈光，下方按鈕控制檯燈的燈光，就類似於物聯網靠一個app就能控制所有設備，使用者們可以藉由各個角度，去觀察各燈光開與關時，各個物件光影的變化(特別推薦地板)。椅子有點精緻，所以在載入時會比較慢出現，一開始若未看到椅子請等待一下(依顯卡效能而定)。
+---
 
-#### Basic GLSL example: coordinate vs shading (with select/option)
-
-這裡主要是演示 GLSL 的一些基本呈現，在不同的 coordinate 、 shading 以及在頂點或像素進行顏色的運算，其最後呈現出來的結果也會有些許不同， 在 Object coordinate 中，是以物件自身的座標系統進行運算、在 World coordinate 中則是以世界的座標系統進行運算，最後 Eye coordinate 是藉由當前視角的眼睛座標系統進行運算，隨著視角的移動，眼睛座標系統也會跟著變化。 
-
-運算位置方面， Per Vertex 是在物件的每個頂點進行運算處理，也就是在 javascript 中， type="x-shader/x-vertex" 這部分進行運算，而 Per Pixel 則是在像素進行運算處理，就是在 javascript 內， type="x-shader/x-fragment" 這裡進行運算。
-
-最後Shading方面，Gooch shading 是藉由 以下公式 :
-    <br>Kcdiff = Kcool + αKdiffuse
-    <br>Kwdiff = Kwarm + βKdiffuse
-    <br>Kfinal = [ ( 1 + N．L ) / 2 ] * Kcdiff + [1 - ( 1 + N．L ) / 2 ] * Kwdiff    
-在 javascript 中 type="x-shader/x-fragment" 進行顏色的運算，其詳細的原理可以點選 [這裡](https://lva.cg.tuwien.ac.at/ecg/wiki/doku.php?id=students:gooch) 了解。
-
-#### Class, Raycaster, Shadow Map
-
-這裡主要是將 GLSL 運用在 Class 中，在畫面中每點選一個位置便會生成一個 teapot ，該 teapot 會在點選的位置上進行自轉，每個 teapot 都有自己的生命值(預設100)，其生命值會隨時間漸漸減少、自轉速度隨著時間漸漸降低，透明度隨時間漸漸提高，點選場地上的 teapot 可以使該 teapot 停止自轉(生命值、透明度也會停止變化)，當 teapot 的生命值歸零時，會從場地上移除。
+## 📬 聯絡資訊
+* **GitHub**: [YuYeh](https://github.com/YuYeh)
+* **Email**: [kevinyytsai12@gmail.com](mailto:kevinyytsai12@gmail.com)
