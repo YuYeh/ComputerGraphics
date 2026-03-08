@@ -18,8 +18,8 @@
 
 | 技術專題 | 包含項目與技術重點 | 預覽 |
 | :--- | :--- | :--- |
-| **物理建模與動力學** | **Tank Battle / Clock**: 階層建模、Time-based 動畫、彈道運動計算 | ![Tank](gifs/tank.gif) |
-| **運動學與碰撞偵測** | **Smart Car**: Kinematic Drive (運動學驅動)、幾何碰撞演算法 | ![Car](gifs/car.gif) |
+| **物理建模與動力學** | **Tank Battle / Clock**: 階層建模、Time-based 動畫、彈道運動計算 | ![Tank](gifs/Tank.gif) |
+| **運動學與碰撞偵測** | **Smart Car**: Kinematic Drive (運動學驅動)、幾何碰撞演算法 | ![Car](gifs/Car.gif) |
 | **進階著色器實作** | **GLSL Exploration**: 自定義 Shader、座標空間變換、Per-vertex/pixel 運算對比 | ![GLSL](gifs/BasicGLSL.gif) |
 | **互動光影與 OOP** | **Shadow Map / Dynamic Teapots**: 陰影映射、Raycaster 互動、物件生命週期管理 | ![Shadow](gifs/Shadowmap.gif) |
 
