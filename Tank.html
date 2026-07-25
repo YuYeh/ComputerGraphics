@@ -1,243 +1,385 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
+
 <head>
-<title>Tank</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tank Battle</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    #controls-container {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 16px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9999px;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(255, 255, 255, 0.25);
+    }
+
+    .camera-tag {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      padding: 5px 14px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9999px;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      z-index: 100;
+      user-select: none;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .controls-hud {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 0.75rem;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .hud-title {
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 2px;
+      color: #ffffff;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #f1f5f9;
+    }
+
+    kbd {
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.7rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+  </style>
 </head>
-<style>
-body {
-  overflow: hidden;
-}
-#info {
-  position: absolute;
-  top: 0px;
-  width: 100%;
-  padding: 10px;
-  text-align: center;  
-  color: #ffff00
-}
-</style>
+
 <body>
+  <div id="controls-container">
+    <span>Tank Battle</span>
+    <button id="start" class="btn">Target</button>
+    <button id="clear" class="btn">Clear</button>
+  </div>
 
-<div id="info">Tank<br>
-  <button id='start'>start</button>
-  <button id='clear'>claer</button>
-</div>
-<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://unpkg.com/three@0.130/examples/js/controls/OrbitControls.js"></script>
+  <!-- Left-bottom Controls HUD -->
+  <div id="controls-hud" class="controls-hud">
+    <div class="hud-title">🎮 Controls</div>
+    <div class="hud-row"><span>Drive:</span> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></div>
+    <div class="hud-row"><span>Aim Turret:</span> <kbd>J</kbd> <kbd>L</kbd> | <span>Cannon:</span> <kbd>I</kbd> <kbd>K</kbd></div>
+    <div class="hud-row"><span>Fire:</span> <kbd>Space</kbd> | <span>View:</span> <kbd>Enter</kbd></div>
+  </div>
 
-<script src="https://jyunming-chen.github.io/tutsplus/js/KeyboardState.js"></script>
-<script src="js/ball.js"></script>
+  <!-- Right-bottom Camera View Tag -->
+  <div id="camera-tag" class="camera-tag">📷 View: Top Orbit (Enter to Switch)</div>
 
-<script>
-var randerer, camera, controls, scene, axes;
-var keyboard = new KeyboardState();
-var turn, turret, tank, cannon, target;
-var theta1 = 0, theta2 = Math.PI/18 , theta3 = 0, x = 0, z = 0;
-var balls, ballMeshes,toggle = false;
-var camera3rd,  light, angle = 0;
-init();
-animate();
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.130/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://jyunming-chen.github.io/tutsplus/js/KeyboardState.js"></script>
+  <script src="js/ball.js"></script>
 
-$('#clear').click(function() {
-	while(balls.length){
-  	scene.remove(ballMeshes[balls.length-1]);
-    ballMeshes.pop();
-    balls.pop();
-  }
-  while(targets.length) {
- 	  scene.remove(targets[targets.length-1]);
-  	targets.pop();   
-  }
-  if(target){
-	scene.remove(target);
-	toggle = !toggle;
-	}
-})
+  <script>
+    let renderer, camera, controls, scene, axes;
+    const keyboard = new KeyboardState();
+    let turn, turret, tank, cannon, target;
+    let theta1 = 0, theta2 = Math.PI / 18, theta3 = 0, x = 0, z = 0;
+    let balls = [], ballMeshes = [], targets = [];
+    let toggle = false;
+    let camera3rd, light;
+    let whichCamera = 0;
 
-$('#start').click(function() {
-	if(!toggle){
-  	buildTarget();
-    toggle = !toggle;
-  }
-	
-})
+    init();
+    animate();
 
-function buildHead() {
-	turret = new THREE.Object3D();
-  turn = new THREE.Object3D();
-	var material = new THREE.MeshLambertMaterial({color:0x3e9ed6});
-	var turretMesh = new THREE.Mesh(new THREE.CylinderGeometry(10,10,10,48),material);
-  var turnMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,10,48),material);
-  cannon = turnMesh.clone();
-  cannon.rotation.x = Math.PI/2;
-  cannon.position.z = -5;
-  turn.position.z = -10;
-  turnMesh.rotation.z = Math.PI/2;
-  turn.add(turnMesh);
-  turn.add(cannon);
-  turret.add(turretMesh);
-  turret.add(turn);
-  turret.position.set(0, 15, 0);
-  return turret;
-}
+    const startBtn = document.getElementById('start');
+    const clearBtn = document.getElementById('clear');
+    const cameraTag = document.getElementById('camera-tag');
 
-function buildTank() {
-	var tankMesh = new THREE.Object3D();
-  var material = new THREE.MeshLambertMaterial({color:0x3e9ed6})
-	var base = new THREE.Mesh(new THREE.BoxGeometry(20, 10, 40),material);
-  base.position.set( 0, 5, 10);
-  tankMesh.add(base);
-  tankMesh.add(buildHead());
-  return tankMesh;
-}
-
-function buildBall() {
-	var ball = new Ball();
-  var material = new THREE.MeshLambertMaterial({color:0xb5b5b5})
-  var ballMesh = new THREE.Mesh( new THREE.SphereGeometry(1.5, 20, 20), material);
-  balls.push(ball);
-  ballMeshes.push(ballMesh);
-  scene.add(ballMesh);
-}
-
-function buildTarget() {
-	let loader = new THREE.TextureLoader();
-  loader.setCrossOrigin ('');
-  let targetMap = loader.load( "images/target.png" );
-	var material = new THREE.MeshLambertMaterial( { map: targetMap, side: THREE.DoubleSide } );
-  target = new THREE.Mesh(new THREE.CylinderGeometry(6,6,1,64), material);
-  target.rotation.z = Math.PI/2;
-  var targetPos = (Math.random()*2).toFixed() ==1 ? 100 : -1*100;
-  target.position.set(targetPos,14,(Math.random()*20).toFixed()*10-100);
-  scene.add(target);
-}
-
-function hit(ball) {
-	if(ball.getPos().x > 99.25||ball.getPos().x < -99.25){
-  	if(ball.getPos().y >10.25&&ball.getPos().y <16.25) {
-    	if(ball.getPos().z>target.position.z-3.75&&ball.getPos().z<target.position.z+3.75){
-      	return true;
+    clearBtn.addEventListener('click', () => {
+      while (balls.length) {
+        scene.remove(ballMeshes[balls.length - 1]);
+        ballMeshes.pop();
+        balls.pop();
       }
-     }
-  }
-  return false;
-}
+      while (targets.length) {
+        scene.remove(targets[targets.length - 1]);
+        targets.pop();
+      }
+      if (target) {
+        scene.remove(target);
+        toggle = false;
+      }
+    });
 
-function init() {
-  scene = new THREE.Scene();
-  
-	renderer = new THREE.WebGLRenderer ({
-  	antialias: true
-  });
-  renderer.setSize(window.innerWidth,window.innerHeight);
-  renderer.setClearColor(0x888888);
-  document.body.appendChild(renderer.domElement);
- 
-  camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 1, 1000);
-  camera.position.set(0,250,250);
-  scene.add(camera);
-  
-  camera3rd = new THREE.PerspectiveCamera(80, window.innerWidth / window.innerHeight, 1, 1000);
-  scene.add(camera3rd);
-  light = new THREE.SpotLight(0xffffff, 2);
-  light.position.set(30, 175, 20);
-  scene.add(light);
-  
-  let loader = new THREE.TextureLoader();
-  loader.setCrossOrigin ('');
-  let floorMap = loader.load( "images/snow.jpg" );
-  floorMap.wrapS = THREE.RepeatWrapping;
-  floorMap.wrapT = THREE.RepeatWrapping;
-  floorMap.repeat.set(8, 8);
-	var material = new THREE.MeshLambertMaterial( { map: floorMap});
-  var floor = new THREE.Mesh(new THREE.BoxGeometry(400, 2,400), material);
-  scene.add(floor);
-  floor.position.set(0,-0.5,0);
-  controls = new THREE.OrbitControls(camera, renderer.domElement);
-  var gridXZ = new THREE.GridHelper(400, 40,'red', 'white');
-  scene.add(gridXZ);
-  tank =buildTank();
-  scene.add(tank);
-  balls = [];
-  ballMeshes = [];
-  targets = [];
-  window.addEventListener('resize', onWindowResize, false);
-}
+    startBtn.addEventListener('click', () => {
+      if (!toggle) {
+        buildTarget();
+        toggle = true;
+      }
+    });
 
-function onWindowResize() {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-}
+    function buildHead() {
+      turret = new THREE.Object3D();
+      turn = new THREE.Object3D();
+      const material = new THREE.MeshLambertMaterial({ color: 0x3e9ed6 });
+      const turretMesh = new THREE.Mesh(new THREE.CylinderGeometry(10, 10, 10, 48), material);
+      const turnMesh = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 10, 48), material);
+      cannon = turnMesh.clone();
+      cannon.rotation.x = Math.PI / 2;
+      cannon.position.z = -5;
+      turn.position.z = -10;
+      turnMesh.rotation.z = Math.PI / 2;
+      turn.add(turnMesh, cannon);
+      turret.add(turretMesh, turn);
+      turret.position.set(0, 15, 0);
+      return turret;
+    }
 
-function animate() {
-	this.whichCamera = this.whichCamera || 0;
-	controls.update();
-  keyboard.update();
-  if (keyboard.down("enter")) whichCamera = (whichCamera + 1) % 2;
-  
-  if (keyboard.pressed ('W')) {
-		x -= Math.sin(theta3);
-  	z -= Math.cos(theta3);
-  } else if (keyboard.pressed ('S')) {
-    x += Math.sin(theta3);
-  	z += Math.cos(theta3);
-  } else if (keyboard.pressed ('A')) {
-    theta3 += 2*Math.PI/180;
-  } else if (keyboard.pressed ('D')) {
-    theta3 -= 2*Math.PI/180;
-  }
-  if (keyboard.pressed ('J')) {
-    theta1 += 2*Math.PI/180;
-  } else if (keyboard.pressed ('L')) {
-    theta1 -= 2*Math.PI/180;
-  }
-  if (keyboard.pressed ('I') && theta2 < Math.PI/4) {
-    theta2 += 2*Math.PI/180; 
-  } else if (keyboard.pressed ('K') && theta2 > -Math.PI/6) {
-    theta2 -= 2*Math.PI/180;
-  }
-	for (let i = 0; i < balls.length; i++) {
-  	ballMeshes[i].position.copy (balls[i].getPos());
-    if (!balls[i].getIsStopped()){
-        if(toggle===true){
-          if(hit(balls[i])){
-            var targetPos = (Math.random()*2).toFixed() ==1 ? 100 : -1*100;
-    target.position.set(targetPos,10,(Math.random()*20).toFixed()*10-100);
+    function buildTank() {
+      const tankMesh = new THREE.Object3D();
+      const material = new THREE.MeshLambertMaterial({ color: 0x3e9ed6 });
+      const base = new THREE.Mesh(new THREE.BoxGeometry(20, 10, 40), material);
+      base.position.set(0, 5, 10);
+      tankMesh.add(base, buildHead());
+      return tankMesh;
+    }
+
+    function buildBall() {
+      const ball = new Ball();
+      const material = new THREE.MeshLambertMaterial({ color: 0xb5b5b5 });
+      const ballMesh = new THREE.Mesh(new THREE.SphereGeometry(1.5, 20, 20), material);
+      balls.push(ball);
+      ballMeshes.push(ballMesh);
+      scene.add(ballMesh);
+    }
+
+    function buildTarget() {
+      const loader = new THREE.TextureLoader();
+      loader.setCrossOrigin('');
+      const targetMap = loader.load("images/target.png");
+      const material = new THREE.MeshLambertMaterial({ map: targetMap, side: THREE.DoubleSide });
+      target = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 1, 64), material);
+      target.rotation.z = Math.PI / 2;
+      const targetPos = (Math.random() * 2).toFixed() == 1 ? 100 : -1 * 100;
+      target.position.set(targetPos, 14, (Math.random() * 20).toFixed() * 10 - 100);
+      scene.add(target);
+    }
+
+    function hit(ball) {
+      if (ball.getPos().x > 99.25 || ball.getPos().x < -99.25) {
+        if (ball.getPos().y > 10.25 && ball.getPos().y < 16.25) {
+          if (ball.getPos().z > target.position.z - 3.75 && ball.getPos().z < target.position.z + 3.75) {
+            return true;
           }
         }
-	    	balls[i].update (0.1);
+      }
+      return false;
     }
-  }
-	if(keyboard.down("space")){   
-     buildBall();
-     if(!balls[(balls.length)-1].getIsStopped()){
-       balls[balls.length-1].setPos(cannon.getWorldPosition());
-       balls[balls.length-1].start();
-     }
-   }
-  tank.position.set(x,0,z) ;
-  tank.rotation.y =theta3;
-  turret.rotation.y = theta1;
-  turn.rotation.x = theta2;
-   var cameraOffset = turn.localToWorld (new THREE.Vector3(0,15,0));
-  camera3rd.position.copy(cameraOffset);
-  camera3rd.lookAt(cannon.localToWorld(new THREE.Vector3(0,0,-8)));
-  render(whichCamera);
-  requestAnimationFrame(animate);
-}
 
-function render(which) {
-  switch (which) {
-    case 0:
-      renderer.render(scene, camera);
-      break;
-    case 1:
-	     renderer.render(scene, camera3rd);
-      break;
-  }
-}
-</script>
+    function init() {
+      scene = new THREE.Scene();
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x888888);
+      document.body.appendChild(renderer.domElement);
+
+      camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 1, 1000);
+      camera.position.set(0, 250, 250);
+      scene.add(camera);
+
+      camera3rd = new THREE.PerspectiveCamera(80, window.innerWidth / window.innerHeight, 1, 1000);
+      scene.add(camera3rd);
+
+      light = new THREE.SpotLight(0xffffff, 2);
+      light.position.set(30, 175, 20);
+      scene.add(light);
+
+      const loader = new THREE.TextureLoader();
+      loader.setCrossOrigin('');
+      const floorMap = loader.load("images/snow.jpg");
+      floorMap.wrapS = THREE.RepeatWrapping;
+      floorMap.wrapT = THREE.RepeatWrapping;
+      floorMap.repeat.set(8, 8);
+      const material = new THREE.MeshLambertMaterial({ map: floorMap });
+      const floor = new THREE.Mesh(new THREE.BoxGeometry(400, 2, 400), material);
+      scene.add(floor);
+      floor.position.set(0, -0.5, 0);
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      const gridXZ = new THREE.GridHelper(400, 40, 'red', 'white');
+      scene.add(gridXZ);
+
+      tank = buildTank();
+      scene.add(tank);
+
+      balls = [];
+      ballMeshes = [];
+      targets = [];
+      window.addEventListener('resize', onWindowResize, false);
+    }
+
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function animate() {
+      controls.update();
+      keyboard.update();
+
+      if (keyboard.down("enter")) {
+        whichCamera = (whichCamera + 1) % 2;
+        if (whichCamera === 0) {
+          cameraTag.textContent = '📷 View: Top Orbit (Enter to Switch)';
+        } else {
+          cameraTag.textContent = '🎯 View: 3rd Person Follow (Enter to Switch)';
+        }
+      }
+
+      if (keyboard.pressed('W')) {
+        x -= Math.sin(theta3);
+        z -= Math.cos(theta3);
+      } else if (keyboard.pressed('S')) {
+        x += Math.sin(theta3);
+        z += Math.cos(theta3);
+      } else if (keyboard.pressed('A')) {
+        theta3 += 2 * Math.PI / 180;
+      } else if (keyboard.pressed('D')) {
+        theta3 -= 2 * Math.PI / 180;
+      }
+
+      if (keyboard.pressed('J')) {
+        theta1 += 2 * Math.PI / 180;
+      } else if (keyboard.pressed('L')) {
+        theta1 -= 2 * Math.PI / 180;
+      }
+
+      if (keyboard.pressed('I') && theta2 < Math.PI / 4) {
+        theta2 += 2 * Math.PI / 180;
+      } else if (keyboard.pressed('K') && theta2 > -Math.PI / 6) {
+        theta2 -= 2 * Math.PI / 180;
+      }
+
+      for (let i = 0; i < balls.length; i++) {
+        ballMeshes[i].position.copy(balls[i].getPos());
+        if (!balls[i].getIsStopped()) {
+          if (toggle === true && target) {
+            if (hit(balls[i])) {
+              const targetPos = (Math.random() * 2).toFixed() == 1 ? 100 : -1 * 100;
+              target.position.set(targetPos, 10, (Math.random() * 20).toFixed() * 10 - 100);
+            }
+          }
+          balls[i].update(0.1);
+        }
+      }
+
+      if (keyboard.down("space")) {
+        buildBall();
+        if (!balls[balls.length - 1].getIsStopped()) {
+          balls[balls.length - 1].setPos(cannon.getWorldPosition());
+          balls[balls.length - 1].start();
+        }
+      }
+
+      tank.position.set(x, 0, z);
+      tank.rotation.y = theta3;
+      turret.rotation.y = theta1;
+      turn.rotation.x = theta2;
+
+      const cameraOffset = turn.localToWorld(new THREE.Vector3(0, 15, 0));
+      camera3rd.position.copy(cameraOffset);
+      camera3rd.lookAt(cannon.localToWorld(new THREE.Vector3(0, 0, -8)));
+
+      render(whichCamera);
+      requestAnimationFrame(animate);
+    }
+
+    function render(which) {
+      switch (which) {
+        case 0:
+          renderer.render(scene, camera);
+          break;
+        case 1:
+          renderer.render(scene, camera3rd);
+          break;
+      }
+    }
+  </script>
 </body>
+
 </html>

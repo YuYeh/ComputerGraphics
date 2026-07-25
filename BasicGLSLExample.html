@@ -1,288 +1,363 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
 <head>
-	<title>Basic GLSL Example</title>
-	<style>
-    #info {
-		position: absolute;
-		top: 2%;
-		width: 100%;
-		padding: 10px;
-		text-align: center;
-		color: #ffff00
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic GLSL Example</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-		overflow: hidden;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-	</style>
+
+    #controls-container {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 16px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9999px;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .select-box {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 9999px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .select-box:hover {
+      background: rgba(255, 255, 255, 0.35);
+      border-color: #ffffff;
+    }
+
+    .select-box option {
+      background: #1e293b;
+      color: #f8fafc;
+    }
+
+    .shader-tag {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      padding: 5px 14px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 9999px;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      z-index: 100;
+      user-select: none;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+  </style>
 </head>
 <body>
-	<div id="info">
-		Basic GLSL <br>
+  <div id="controls-container">
+    <span>Basic GLSL</span>
 
-		<select id='coords'>
-			<option value="obj" selected>Object Coordinate</option>
-			<option value="world">World Coordinate</option>
-			<option value="eye">Eye Coordinate</option>
-		</select>
+    <select id="coords" class="select-box">
+      <option value="obj" selected>Object Coordinate</option>
+      <option value="world">World Coordinate</option>
+      <option value="eye">Eye Coordinate</option>
+    </select>
 
-		<select id='shading'>
-			<option value='perVertex' selected> Per Vertex</option>
-			<option value='perPixel'> Per Pixel </option>
-		</select>
+    <select id="shading" class="select-box">
+      <option value="perVertex" selected>Per Vertex</option>
+      <option value="perPixel">Per Pixel</option>
+    </select>
 
-		<select id='section'>
-			<option value="basic" selected>Basic GLSL example</option>
-			<option value="gooch">Gooch Shaded Teapot</option>
-		</select>
-	</div>
-	<script src="https://cdn.jsdelivr.net/npm/three@0.113.0/build/three.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/three@0.113.0/examples/js/controls/OrbitControls.js"></script>
-	<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-	<script src="js/TeapotBufferGeometry.js"></script>
+    <select id="section" class="select-box">
+      <option value="basic" selected>Basic GLSL Example</option>
+      <option value="gooch">Gooch Shaded Teapot</option>
+    </select>
+  </div>
 
-	<script id="myVertexShader" type="x-shader/x-vertex">
-		uniform int shading, coordinate;
-		uniform vec3 lightpos;
-		varying vec3 color, objpos;
-		varying vec4 worldpos, eyepos;
-		varying vec3 eyenormal;
-		varying vec3 eyelightdir;
+  <div id="shader-tag" class="shader-tag">✨ Object Coordinate | 🎨 Per Vertex</div>
 
-		void perVertexShading(vec3 objpos, vec3 worldpos, vec3 eyepos) {
-			if (coordinate == 0) {
-				color = objpos.x > 0.0 ? vec3 (1,1,1) : vec3 (0,0,0);
-			} else if (coordinate == 1) {
-				color = worldpos.x > 0.0 ? vec3 (1,1,1) : vec3 (0,0,0);
-			} else {
-				color = eyepos.x > 0.0 ? vec3 (1,1,1) : vec3 (0,0,0);
-			}
-		}
+  <script src="https://cdn.jsdelivr.net/npm/three@0.113.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.113.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="js/TeapotBufferGeometry.js"></script>
 
-		void main() {
-			objpos = position;
-			gl_Position = projectionMatrix* modelViewMatrix * vec4( position, 1.0);
-			worldpos = modelMatrix * vec4 (position, 1.0);
-			eyepos = modelViewMatrix * vec4 (position, 1.0);
-			vec4 eyelightpos= viewMatrix * vec4 (lightpos, 1.0);
-			eyelightdir = normalize (eyelightpos.xyz - eyepos.xyz);
-			eyenormal = normalMatrix * normal;
+  <script id="myVertexShader" type="x-shader/x-vertex">
+    uniform int shading, coordinate;
+    uniform vec3 lightpos;
+    varying vec3 color, objpos;
+    varying vec4 worldpos, eyepos;
+    varying vec3 eyenormal;
+    varying vec3 eyelightdir;
 
-		    // per-vertex shading
-			perVertexShading(position, worldpos.xyz, eyepos.xyz);
-		}
-	</script>
-
-	<script id="myFragmentShader" type="x-shader/x-fragment">
-		uniform int coordinate, shading, section;
-		varying vec3 color, objpos;
-		varying vec4 worldpos, eyepos;
-		vec3 color2;
-		varying vec3 eyenormal, eyelightdir;
-
-		void main() {
-			float NdotL = dot (normalize(eyenormal), normalize(eyelightdir));
-
-			vec3 Kcdiff = vec3(255./255.,174./255.,63./255.) + 0.25*NdotL;
-			vec3 Kwdiff = vec3(122./255.,122./255.,216./255.) + 0.35*NdotL;
-
-			if (shading == 1 ) {
-				if (coordinate == 0) {
-					color2 = objpos.x > 0.0 ? vec3 (1,1,1) : vec3 (0,0,0);
-				} else if (coordinate == 1) {
-					color2 = worldpos.x > 0.0 ? vec3 (1,1,1) : vec3 (0,0,0);
-				} else {
-					color2= eyepos.x > 0.0 ? vec3 (1,1,1) : vec3 (0,0,0);
-				}
-			}
-			if (section ==0) {
-				gl_FragColor = shading == 1 ? vec4 (color2, 1.0) : vec4 (color, 1.0);
-			} else if (section == 1) {
-				gl_FragColor = vec4( ( ( 1. + NdotL ) / 2. ) * Kcdiff + ( 1. - (  1. + NdotL ) / 2. ) * Kwdiff, 1.0);
-			}
-		}
-	</script>
-
-	<script>
-		$('#coords').change( function() {
-			console.log ( $(this).val() );
-			let objType = $(this).val();
-			if (objType === 'obj') {
-				teapotMaterial.uniforms.coordinate.value = 0;
-			} else if (objType === 'world') {
-				teapotMaterial.uniforms.coordinate.value = 1;
-			} else if (objType === 'eye') {
-				teapotMaterial.uniforms.coordinate.value = 2;
-			}
-		});
-
-		$('#shading').change( function() {
-			console.log ( $(this).val() );
-			let objType = $(this).val();
-			if (objType === 'perVertex') {
-				teapotMaterial.uniforms.shading.value = 0;
-			} else if (objType === 'perPixel') {
-				teapotMaterial.uniforms.shading.value = 1;
-			}
-		});
-
-		$('#section').change( function() {
-			console.log ( $(this).val() );
-			let objType = $(this).val();
-			if (objType === 'basic') {
-				teapotMaterial.uniforms.section.value = 0;
-				jsonModel_center.material = new THREE.MeshPhongMaterial();
-				scene.add(movingTeapot);
-				scene.remove(lightmodel);
-				pointLight.position.set(200, 300, 200);
-			} else {
-				teapotMaterial.uniforms.section.value = 1;
-				jsonModel_center.material = teapotMaterial;
-				scene.remove(movingTeapot);
-				scene.add(lightmodel);
-			}
-		});
-
-  var scene, renderer, camera;
-  var controls;
-  var theTeapot, movingTeapot;
-  var angle = 0;
-  var teapotMaterial, jsonModel_center;
-  var pointLight, lightmodel;
-  var plane, raycaster;
-  var mouse = new THREE.Vector2();
-
-  init();
-  animate();
-
-  function init() {
-    var width = window.innerWidth;
-    var height = window.innerHeight;
-
-    renderer = new THREE.WebGLRenderer({
-      antialias: true
-    });
-    renderer.setSize(width, height);
-    renderer.setClearColor(0x888888);
-    document.body.appendChild(renderer.domElement);
-
-    scene = new THREE.Scene();
-
-    camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 10000);
-    camera.position.set(0,250,200);
-    camera.lookAt(new THREE.Vector3(0, 0, 0));
-
-    controls = new THREE.OrbitControls(camera, renderer.domElement);
-
-    var gridXZ = new THREE.GridHelper(200, 20, 'red', 'white');
-    scene.add(gridXZ);
-
-    pointLight = new THREE.PointLight(0xffffff,1);
-    pointLight.position.set(200, 300, 200);
-    scene.add(pointLight);
-    var ambientLight = new THREE.AmbientLight(0x111111);
-    scene.add(ambientLight);
-
-    /////////////////////////////////////////////////////////////////
-
-
-    teapotMaterial = new THREE.ShaderMaterial({
-      uniforms: {
-        lightpos: {type:'v3', value: new THREE.Vector3(0, 30, 20) },
-  	  shading: {type:'i', value: 0},
-        coordinate: {type:'i', value: 0},
-		section: {type:'i', value: 0},
-  	},
-      vertexShader: document.getElementById('myVertexShader').textContent,
-      fragmentShader: document.getElementById('myFragmentShader').textContent
-    });
-	
-	jsonModel_center = new THREE.Mesh(new THREE.TeapotBufferGeometry(10), new THREE.MeshPhongMaterial());
-
-	let theTeapot = unitize (jsonModel_center, 50);
-	scene.add(theTeapot);
-
-	jsonModel_moving = new THREE.Mesh(new THREE.TeapotBufferGeometry(10), teapotMaterial);
-	movingTeapot = unitize (jsonModel_moving, 50);
-
-	movingTeapot.position.set(70, 0, 0);
-	scene.add(movingTeapot);
-	
-	lightmodel = new THREE.Mesh(new THREE.SphereGeometry(3, 16, 16), new THREE.MeshBasicMaterial({
-		color: 0xffff00
-	  }));
-	
-	raycaster = new THREE.Raycaster();
-	window.addEventListener('resize', onWindowResize, false);
-  }
-
-
-  function onWindowResize() {
-	camera.aspect = window.innerWidth / window.innerHeight;
-	camera.updateProjectionMatrix();
-	renderer.setSize(window.innerWidth, window.innerHeight);
-  }
-
-  ////////////////////////////////////////
-  // create an Object3D of the given object
-  // so that it is centered at +Y axis
-  //
-  function unitize (object, targetSize) {
-
-  	// find bounding box of 'object'
-  	var box3 = new THREE.Box3();
-  	box3.setFromObject (object);
-  	var size = new THREE.Vector3();
-  	size.subVectors (box3.max, box3.min);
-  	var center = new THREE.Vector3();
-  	center.addVectors(box3.max, box3.min).multiplyScalar (0.5);
-
-  	console.log ('center: ' + center.x + ', '+center.y + ', '+center.z );
-  	console.log ('size: ' + size.x + ', ' +  size.y + ', '+size.z );
-
-  	// uniform scaling according to objSize
-  	var objSize = findMax (size);
-  	var scaleSet = targetSize/objSize;
-
-  	var theObject =  new THREE.Object3D();
-  	theObject.add (object);
-  	object.scale.set (scaleSet, scaleSet, scaleSet);
-  	object.position.set (-center.x*scaleSet, -center.y*scaleSet + size.y/2*scaleSet, -center.z*scaleSet);
-
-  	return theObject;
-
-
-  	// helper function
-  	function findMax(v) {
-  		if (v.x > v.y) {
-  			return v.x > v.z ? v.x : v.z;
-  		} else { // v.y > v.x
-  			return v.y > v.z ? v.y : v.z;
-  		}
-  	}
-
-  }
-
-  function animate() {
-    angle += 0.01;
-
-    // update the uniform variable
-	if($('#section').val() === 'gooch') {
-		 pointLight.position.set(70*Math.cos(angle), 70, 70*Math.sin(angle));
-		 lightmodel.position.copy(pointLight.position);
-	}
-    if (movingTeapot !== undefined) {
-		movingTeapot.position.set (70*Math.cos(angle), 0, 70*Math.sin(angle));
+    void perVertexShading(vec3 objpos, vec3 worldpos, vec3 eyepos) {
+      if (coordinate == 0) {
+        color = objpos.x > 0.0 ? vec3 (1,1,1) : vec3 (0,0,0);
+      } else if (coordinate == 1) {
+        color = worldpos.x > 0.0 ? vec3 (1,1,1) : vec3 (0,0,0);
+      } else {
+        color = eyepos.x > 0.0 ? vec3 (1,1,1) : vec3 (0,0,0);
+      }
     }
 
-	teapotMaterial.uniforms.lightpos.value.copy(pointLight.position);
-    requestAnimationFrame(animate);
-    controls.update();
-    renderer.render(scene, camera);
+    void main() {
+      objpos = position;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      worldpos = modelMatrix * vec4(position, 1.0);
+      eyepos = modelViewMatrix * vec4(position, 1.0);
+      vec4 eyelightpos = viewMatrix * vec4(lightpos, 1.0);
+      eyelightdir = normalize(eyelightpos.xyz - eyepos.xyz);
+      eyenormal = normalMatrix * normal;
 
-  }
+      // per-vertex shading
+      perVertexShading(position, worldpos.xyz, eyepos.xyz);
+    }
+  </script>
 
+  <script id="myFragmentShader" type="x-shader/x-fragment">
+    uniform int coordinate, shading, section;
+    varying vec3 color, objpos;
+    varying vec4 worldpos, eyepos;
+    vec3 color2;
+    varying vec3 eyenormal, eyelightdir;
+
+    void main() {
+      float NdotL = dot(normalize(eyenormal), normalize(eyelightdir));
+
+      vec3 Kcdiff = vec3(255./255., 174./255., 63./255.) + 0.25 * NdotL;
+      vec3 Kwdiff = vec3(122./255., 122./255., 216./255.) + 0.35 * NdotL;
+
+      if (shading == 1) {
+        if (coordinate == 0) {
+          color2 = objpos.x > 0.0 ? vec3(1,1,1) : vec3(0,0,0);
+        } else if (coordinate == 1) {
+          color2 = worldpos.x > 0.0 ? vec3(1,1,1) : vec3(0,0,0);
+        } else {
+          color2 = eyepos.x > 0.0 ? vec3(1,1,1) : vec3(0,0,0);
+        }
+      }
+      if (section == 0) {
+        gl_FragColor = shading == 1 ? vec4(color2, 1.0) : vec4(color, 1.0);
+      } else if (section == 1) {
+        gl_FragColor = vec4(((1. + NdotL) / 2.) * Kcdiff + (1. - (1. + NdotL) / 2.) * Kwdiff, 1.0);
+      }
+    }
+  </script>
+
+  <script>
+    let scene, renderer, camera;
+    let controls;
+    let theTeapot, movingTeapot;
+    let angle = 0;
+    let teapotMaterial, jsonModel_center, jsonModel_moving;
+    let pointLight, lightmodel;
+    let plane, raycaster;
+    const mouse = new THREE.Vector2();
+
+    const coordsSelect = document.getElementById('coords');
+    const shadingSelect = document.getElementById('shading');
+    const sectionSelect = document.getElementById('section');
+    const shaderTag = document.getElementById('shader-tag');
+
+    function updateShaderTag() {
+      const coordText = coordsSelect.options[coordsSelect.selectedIndex].text;
+      const shadingText = shadingSelect.options[shadingSelect.selectedIndex].text;
+      const sectionVal = sectionSelect.value;
+      if (sectionVal === 'gooch') {
+        shaderTag.textContent = '🎨 Mode: Gooch Shaded Teapot';
+      } else {
+        shaderTag.textContent = `✨ ${coordText} | 🎨 ${shadingText}`;
+      }
+    }
+
+    coordsSelect.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val === 'obj') {
+        teapotMaterial.uniforms.coordinate.value = 0;
+      } else if (val === 'world') {
+        teapotMaterial.uniforms.coordinate.value = 1;
+      } else if (val === 'eye') {
+        teapotMaterial.uniforms.coordinate.value = 2;
+      }
+      updateShaderTag();
+    });
+
+    shadingSelect.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val === 'perVertex') {
+        teapotMaterial.uniforms.shading.value = 0;
+      } else if (val === 'perPixel') {
+        teapotMaterial.uniforms.shading.value = 1;
+      }
+      updateShaderTag();
+    });
+
+    sectionSelect.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val === 'basic') {
+        teapotMaterial.uniforms.section.value = 0;
+        jsonModel_center.material = new THREE.MeshPhongMaterial();
+        scene.add(movingTeapot);
+        scene.remove(lightmodel);
+        pointLight.position.set(200, 300, 200);
+      } else {
+        teapotMaterial.uniforms.section.value = 1;
+        jsonModel_center.material = teapotMaterial;
+        scene.remove(movingTeapot);
+        scene.add(lightmodel);
+      }
+      updateShaderTag();
+    });
+
+    init();
+    animate();
+
+    function init() {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(width, height);
+      renderer.setClearColor(0x888888);
+      document.body.appendChild(renderer.domElement);
+
+      scene = new THREE.Scene();
+
+      camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 10000);
+      camera.position.set(0, 250, 200);
+      camera.lookAt(new THREE.Vector3(0, 0, 0));
+
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+
+      const gridXZ = new THREE.GridHelper(200, 20, 'red', 'white');
+      scene.add(gridXZ);
+
+      pointLight = new THREE.PointLight(0xffffff, 1);
+      pointLight.position.set(200, 300, 200);
+      scene.add(pointLight);
+
+      const ambientLight = new THREE.AmbientLight(0x111111);
+      scene.add(ambientLight);
+
+      /////////////////////////////////////////////////////////////////
+
+      teapotMaterial = new THREE.ShaderMaterial({
+        uniforms: {
+          lightpos: { type: 'v3', value: new THREE.Vector3(0, 30, 20) },
+          shading: { type: 'i', value: 0 },
+          coordinate: { type: 'i', value: 0 },
+          section: { type: 'i', value: 0 },
+        },
+        vertexShader: document.getElementById('myVertexShader').textContent,
+        fragmentShader: document.getElementById('myFragmentShader').textContent
+      });
+
+      jsonModel_center = new THREE.Mesh(new THREE.TeapotBufferGeometry(10), new THREE.MeshPhongMaterial());
+
+      const theTeapot = unitize(jsonModel_center, 50);
+      scene.add(theTeapot);
+
+      jsonModel_moving = new THREE.Mesh(new THREE.TeapotBufferGeometry(10), teapotMaterial);
+      movingTeapot = unitize(jsonModel_moving, 50);
+
+      movingTeapot.position.set(70, 0, 0);
+      scene.add(movingTeapot);
+
+      lightmodel = new THREE.Mesh(new THREE.SphereGeometry(3, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffff00 }));
+
+      raycaster = new THREE.Raycaster();
+      window.addEventListener('resize', onWindowResize, false);
+    }
+
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    ////////////////////////////////////////
+    // create an Object3D of the given object
+    // so that it is centered at +Y axis
+    //
+    function unitize(object, targetSize) {
+      // find bounding box of 'object'
+      const box3 = new THREE.Box3();
+      box3.setFromObject(object);
+      const size = new THREE.Vector3();
+      size.subVectors(box3.max, box3.min);
+      const center = new THREE.Vector3();
+      center.addVectors(box3.max, box3.min).multiplyScalar(0.5);
+
+      console.log('center: ' + center.x + ', ' + center.y + ', ' + center.z);
+      console.log('size: ' + size.x + ', ' + size.y + ', ' + size.z);
+
+      // uniform scaling according to objSize
+      const objSize = findMax(size);
+      const scaleSet = targetSize / objSize;
+
+      const theObject = new THREE.Object3D();
+      theObject.add(object);
+      object.scale.set(scaleSet, scaleSet, scaleSet);
+      object.position.set(-center.x * scaleSet, -center.y * scaleSet + size.y / 2 * scaleSet, -center.z * scaleSet);
+
+      return theObject;
+
+      // helper function
+      function findMax(v) {
+        if (v.x > v.y) {
+          return v.x > v.z ? v.x : v.z;
+        } else { // v.y > v.x
+          return v.y > v.z ? v.y : v.z;
+        }
+      }
+    }
+
+    function animate() {
+      angle += 0.01;
+
+      // update the uniform variable
+      if (sectionSelect.value === 'gooch') {
+        pointLight.position.set(70 * Math.cos(angle), 70, 70 * Math.sin(angle));
+        lightmodel.position.copy(pointLight.position);
+      }
+      if (movingTeapot !== undefined) {
+        movingTeapot.position.set(70 * Math.cos(angle), 0, 70 * Math.sin(angle));
+      }
+
+      teapotMaterial.uniforms.lightpos.value.copy(pointLight.position);
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
   </script>
 </body>
 
