@@ -1,60 +1,211 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
 <head>
-<meta http-equiv="Content-Type" name="viewport" content="text/html, charset=utf-8, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0">
-<title>2017 Computer Graphics</title>
-<style>
-body {
-	font-family: Helvetica, Arial, 'Heiti TC', 'Microsoft JhengHei', sans-serif;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2017 Computer Graphics</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --primary-color: #38bdf8;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+    }
 
-#info {
-	width: 100%;
-	padding: 10px;
-	text-align: center;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-#hw {
-	padding: 10px;
-	text-align: center;
-}
-</style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 3rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .author-info {
+      color: var(--text-sub);
+      font-size: 1rem;
+    }
+
+    .author-info a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .author-info a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -10px rgba(56, 189, 248, 0.25);
+      border-color: var(--primary-color);
+    }
+
+    .card-img-wrapper {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: #000;
+    }
+
+    .card-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-img-wrapper img {
+      transform: scale(1.03);
+    }
+
+    .card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      flex-grow: 1;
+    }
+  </style>
 </head>
+<body>
 
-<body> 
-<div id="info">
-Computer Graphics with Three.JS<br/>
-Fall 2017<br/>
-蔡育曄 (YuYeh)<br/>
-信箱聯絡請點選<a href="mailto:kevinyytsai12@gmail.com"><font color="lightblue">這裡</font></a><br/>
-</div>
+  <header>
+    <h1>Computer Graphics with Three.JS</h1>
+    <p class="author-info">
+      Fall 2017<br>
+      蔡育曄 (YuYeh)<br>
+      信箱聯絡請點選<a href="mailto:kevinyytsai12@gmail.com">這裡</a>
+    </p>
+  </header>
 
-<div id="hw">
-	<table border="1" style="margin-left: auto; margin-right: auto;">
-		<tr align="center">
-			<td width="33%"><img src="gifs/Clock.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/Tank.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/Car.gif" width="400px" height="400px"/></td>
-		</tr>
-		<tr align="center">
-			<td><a href="Clock.html">Clock.html</a><br/>Clock Animation</td>
-			<td><a href="Tank.html">Tank.html</a><br/>Hierarchical model, Cannonball</td>
-			<td><a href="Car.html">Car.html</a><br/>OBJ model, Kinematic Drive, Rectangle-Circle Intersection, Dual Viewports</td>
-		</tr>
-		<tr align="center">
-			<td width="33%"><img src="gifs/Shadowmap.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/BasicGLSL.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/GLSLInTeapotClass.gif" width="400px" height="400px"/></td>
-		</tr>
-		<tr align="center">
-			<td><a href="Shadowmap.html">Shadowmap.html</a><br/>Class, Raycaster, Shadow Map</td>
-			<td><a href="BasicGLSLExample.html">BasicGLSLExample.html</a><br/> Coordinate vs Shading (with select/option)</td>
-			<td><a href="GLSLInTeapotClass.html">GLSLInTeapotClass.html</a><br/> Using GLSL shaders in a class</td>
-		</tr>
-	</table>
-</div>
+  <main>
+    <div class="grid">
+      <!-- Clock -->
+      <a href="Clock.html" class="card">
+        <div class="card-img-wrapper">
+          <img src="gifs/Clock.gif" alt="Clock.html preview">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Clock.html</div>
+          <div class="card-desc">Clock Animation</div>
+        </div>
+      </a>
 
+      <!-- Tank -->
+      <a href="Tank.html" class="card">
+        <div class="card-img-wrapper">
+          <img src="gifs/Tank.gif" alt="Tank.html preview">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Tank.html</div>
+          <div class="card-desc">Hierarchical model, Cannonball</div>
+        </div>
+      </a>
+
+      <!-- Car -->
+      <a href="Car.html" class="card">
+        <div class="card-img-wrapper">
+          <img src="gifs/Car.gif" alt="Car.html preview">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Car.html</div>
+          <div class="card-desc">OBJ model, Kinematic Drive, Rectangle-Circle Intersection, Dual Viewports</div>
+        </div>
+      </a>
+
+      <!-- Shadowmap -->
+      <a href="Shadowmap.html" class="card">
+        <div class="card-img-wrapper">
+          <img src="gifs/Shadowmap.gif" alt="Shadowmap.html preview">
+        </div>
+        <div class="card-body">
+          <div class="card-title">Shadowmap.html</div>
+          <div class="card-desc">Class, Raycaster, Shadow Map</div>
+        </div>
+      </a>
+
+      <!-- BasicGLSLExample -->
+      <a href="BasicGLSLExample.html" class="card">
+        <div class="card-img-wrapper">
+          <img src="gifs/BasicGLSL.gif" alt="BasicGLSLExample.html preview">
+        </div>
+        <div class="card-body">
+          <div class="card-title">BasicGLSLExample.html</div>
+          <div class="card-desc">Coordinate vs Shading (with select/option)</div>
+        </div>
+      </a>
+
+      <!-- GLSLInTeapotClass -->
+      <a href="GLSLInTeapotClass.html" class="card">
+        <div class="card-img-wrapper">
+          <img src="gifs/GLSLInTeapotClass.gif" alt="GLSLInTeapotClass.html preview">
+        </div>
+        <div class="card-body">
+          <div class="card-title">GLSLInTeapotClass.html</div>
+          <div class="card-desc">Using GLSL shaders in a class</div>
+        </div>
+      </a>
+    </div>
+  </main>
 </body>
-
 </html>
