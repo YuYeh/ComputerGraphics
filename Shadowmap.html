@@ -74,11 +74,65 @@
 			gap: 6px;
 			color: #f1f5f9;
 		}
+
+		.back-btn {
+			position: absolute;
+			top: 12px;
+			left: 16px;
+			padding: 5px 14px;
+			background: rgba(255, 255, 255, 0.2);
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+			border: 1px solid rgba(255, 255, 255, 0.35);
+			border-radius: 9999px;
+			color: #ffffff;
+			text-decoration: none;
+			font-size: 0.78rem;
+			font-weight: 600;
+			text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+			z-index: 100;
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+			user-select: none;
+			transition: all 0.25s ease;
+		}
+
+		.back-btn:hover {
+			background: rgba(255, 255, 255, 0.4);
+			border-color: #ffffff;
+			transform: translateY(-1px);
+		}
+
+		#loading-badge {
+			position: absolute;
+			top: 12px;
+			right: 16px;
+			padding: 5px 14px;
+			background: rgba(255, 255, 255, 0.2);
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+			border: 1px solid rgba(255, 255, 255, 0.35);
+			border-radius: 9999px;
+			color: #ffffff;
+			font-size: 0.75rem;
+			font-weight: 500;
+			text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+			z-index: 100;
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+			user-select: none;
+			transition: opacity 0.4s ease;
+		}
+
+		#loading-badge.hidden {
+			opacity: 0;
+			pointer-events: none;
+		}
 	</style>
 </head>
 
 <body>
+	<a href="index.html" class="back-btn">← Gallery</a>
 	<div id="info">Class, Raycaster, Shadow Map</div>
+	<div id="loading-badge">⏳ Loading 3D models (0/4)...</div>
 
 	<!-- Left-bottom Remote Control HUD -->
 	<div id="controls-hud" class="controls-hud">
@@ -351,13 +405,27 @@
 			remoteControl.rotation.y = -Math.PI / 6;
 			scene.add(remoteControl);
 
+			const loadingBadge = document.getElementById('loading-badge');
+			let loadedModels = 0;
+			const totalModels = 4;
+			function markModelLoaded() {
+				loadedModels++;
+				if (loadedModels >= totalModels) {
+					loadingBadge.classList.add('hidden');
+				} else {
+					loadingBadge.textContent = `⏳ Loading 3D models (${loadedModels}/${totalModels})...`;
+				}
+			}
+
 			const onProgress = function (xhr) {
 				if (xhr.lengthComputable) {
 					const percentComplete = (xhr.loaded / xhr.total) * 100;
 					console.log(Math.round(percentComplete, 2) + '% downloaded');
 				}
 			};
-			const onError = function (xhr) { };
+			const onError = function (xhr) {
+				markModelLoaded();
+			};
 			const mtlLoader = new THREE.MTLLoader();
 
 			mtlLoader.load('resources/lamp-2.mtl', function (materials) {
@@ -379,8 +447,9 @@
 							mesh.receiveShadow = true;
 						}
 					});
+					markModelLoaded();
 				}, onProgress, onError);
-			});
+			}, undefined, onError);
 
 			mtlLoader.load('resources/stay.mtl', function (materials) {
 				materials.preload();
@@ -402,8 +471,9 @@
 							mesh.receiveShadow = true;
 						}
 					});
+					markModelLoaded();
 				}, onProgress, onError);
-			});
+			}, undefined, onError);
 
 			mtlLoader.load('resources/book-of-red-dust.mtl', function (materials) {
 				materials.preload();
@@ -425,8 +495,9 @@
 							mesh.receiveShadow = true;
 						}
 					});
+					markModelLoaded();
 				}, onProgress, onError);
-			});
+			}, undefined, onError);
 
 			mtlLoader.load('resources/books.mtl', function (materials) {
 				materials.preload();
@@ -449,8 +520,9 @@
 							mesh.receiveShadow = true;
 						}
 					});
+					markModelLoaded();
 				}, onProgress, onError);
-			});
+			}, undefined, onError);
 
 			const light = new THREE.AmbientLight(0x888888, 0.5);
 			scene.add(light);

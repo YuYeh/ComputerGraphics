@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2017 Computer Graphics</title>
+  <title>Computer Graphics &amp; WebGL Lab</title>
   <style>
     :root {
       --bg-color: #0f172a;
@@ -26,37 +26,54 @@
       background-color: var(--bg-color);
       color: var(--text-main);
       line-height: 1.6;
-      padding: 2rem 1rem;
+      padding: 2.5rem 1rem 3rem;
       min-height: 100vh;
     }
 
     header {
       text-align: center;
-      max-width: 800px;
+      max-width: 760px;
       margin: 0 auto 3rem;
     }
 
     h1 {
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
+      font-size: 2.15rem;
+      margin-bottom: 0.6rem;
       background: linear-gradient(to right, #38bdf8, #818cf8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .author-info {
+    .subtitle {
       color: var(--text-sub);
       font-size: 1rem;
+      margin-bottom: 1rem;
     }
 
-    .author-info a {
+    .author-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+    }
+
+    .author-links a {
       color: var(--primary-color);
       text-decoration: none;
-      transition: opacity 0.2s;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
     }
 
-    .author-info a:hover {
-      text-decoration: underline;
+    .author-links a:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--primary-color);
+      transform: translateY(-1px);
     }
 
     main {
@@ -95,12 +112,20 @@
       background-color: #000;
     }
 
+    .card-img-wrapper.contain {
+      background-color: #1d65a6;
+    }
+
     .card-img-wrapper img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       transition: transform 0.3s ease;
+    }
+
+    .card-img-wrapper.contain img {
+      object-fit: contain;
     }
 
     .card:hover .card-img-wrapper img {
@@ -118,13 +143,30 @@
       font-size: 1.2rem;
       font-weight: 600;
       color: var(--primary-color);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.4rem;
     }
 
     .card-desc {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text-sub);
       flex-grow: 1;
+      margin-bottom: 0.9rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+      padding: 0.15rem 0.6rem;
     }
   </style>
 </head>
@@ -132,79 +174,110 @@
 <body>
 
   <header>
-    <h1>Computer Graphics with Three.JS</h1>
-    <p class="author-info">
-      Fall 2017<br>
-      蔡育曄 (YuYeh)<br>
-      信箱聯絡請點選<a href="mailto:kevinyytsai12@gmail.com">這裡</a>
-    </p>
+    <h1>Computer Graphics &amp; WebGL Lab</h1>
+    <p class="subtitle">Interactive 3D Rendering, GLSL Shaders &amp; Physics Demos built with Three.js</p>
+    <div class="author-links">
+      <span>蔡育曄 (YuYeh)</span>
+      <a href="https://github.com/YuYeh/ComputerGraphics" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      <a href="mailto:kevinyytsai12@gmail.com">Contact Email</a>
+    </div>
   </header>
 
   <main>
     <div class="grid">
       <!-- Clock -->
       <a href="Clock.html" class="card">
-        <div class="card-img-wrapper">
-          <img src="gifs/Clock.gif" alt="Clock.html preview">
+        <div class="card-img-wrapper contain">
+          <img src="gifs/Clock.gif" alt="Clock Animation preview" loading="lazy">
         </div>
         <div class="card-body">
-          <div class="card-title">Clock.html</div>
-          <div class="card-desc">Clock Animation</div>
+          <div class="card-title">Clock Animation</div>
+          <div class="card-desc">Time-based 3D clock with Quartz, dynamic sector sweep, and combined display modes.</div>
+          <div class="tag-list">
+            <span class="tag">THREE.Clock</span>
+            <span class="tag">RingGeometry</span>
+            <span class="tag">Animation</span>
+          </div>
         </div>
       </a>
 
       <!-- Tank -->
       <a href="Tank.html" class="card">
         <div class="card-img-wrapper">
-          <img src="gifs/Tank.gif" alt="Tank.html preview">
+          <img src="gifs/Tank.gif" alt="Tank Battle preview" loading="lazy">
         </div>
         <div class="card-body">
-          <div class="card-title">Tank.html</div>
-          <div class="card-desc">Hierarchical model, Cannonball</div>
+          <div class="card-title">Tank Battle</div>
+          <div class="card-desc">Hierarchical turret-cannon modeling, gravity projectile ballistics, and dual camera switching.</div>
+          <div class="tag-list">
+            <span class="tag">Hierarchical Model</span>
+            <span class="tag">Ballistics</span>
+            <span class="tag">Dual Camera</span>
+          </div>
         </div>
       </a>
 
       <!-- Car -->
       <a href="Car.html" class="card">
         <div class="card-img-wrapper">
-          <img src="gifs/Car.gif" alt="Car.html preview">
+          <img src="gifs/Car.gif" alt="Smart Car Drive preview" loading="lazy">
         </div>
         <div class="card-body">
-          <div class="card-title">Car.html</div>
-          <div class="card-desc">OBJ model, Kinematic Drive, Rectangle-Circle Intersection, Dual Viewports</div>
+          <div class="card-title">Smart Car Drive</div>
+          <div class="card-desc">OBJ/MTL vehicle loading, kinematic steering, Rectangle-Circle collision detection, and split-screen viewports.</div>
+          <div class="tag-list">
+            <span class="tag">OBJ/MTL</span>
+            <span class="tag">Collision</span>
+            <span class="tag">Dual Viewports</span>
+          </div>
         </div>
       </a>
 
       <!-- Shadowmap -->
       <a href="Shadowmap.html" class="card">
         <div class="card-img-wrapper">
-          <img src="gifs/Shadowmap.gif" alt="Shadowmap.html preview">
+          <img src="gifs/Shadowmap.gif" alt="Shadow Map Lighting preview" loading="lazy">
         </div>
         <div class="card-body">
-          <div class="card-title">Shadowmap.html</div>
-          <div class="card-desc">Class, Raycaster, Shadow Map</div>
+          <div class="card-title">Shadow Map Lighting</div>
+          <div class="card-desc">Interactive 3D study room with dual spotlights, soft shadows, Raycaster remote buttons, and PD switch control.</div>
+          <div class="tag-list">
+            <span class="tag">PCFSoftShadowMap</span>
+            <span class="tag">Raycaster</span>
+            <span class="tag">PD Control</span>
+          </div>
         </div>
       </a>
 
       <!-- BasicGLSLExample -->
       <a href="BasicGLSLExample.html" class="card">
         <div class="card-img-wrapper">
-          <img src="gifs/BasicGLSL.gif" alt="BasicGLSLExample.html preview">
+          <img src="gifs/BasicGLSL.gif" alt="Basic GLSL Example preview" loading="lazy">
         </div>
         <div class="card-body">
-          <div class="card-title">BasicGLSLExample.html</div>
-          <div class="card-desc">Coordinate vs Shading (with select/option)</div>
+          <div class="card-title">Basic GLSL Example</div>
+          <div class="card-desc">Custom vertex &amp; fragment shaders comparing Object/World/Eye coordinates, Per-Vertex vs. Per-Pixel, and Gooch shading.</div>
+          <div class="tag-list">
+            <span class="tag">GLSL Shader</span>
+            <span class="tag">Gooch Shading</span>
+            <span class="tag">Coordinates</span>
+          </div>
         </div>
       </a>
 
       <!-- GLSLInTeapotClass -->
       <a href="GLSLInTeapotClass.html" class="card">
         <div class="card-img-wrapper">
-          <img src="gifs/GLSLInTeapotClass.gif" alt="GLSLInTeapotClass.html preview">
+          <img src="gifs/GLSLInTeapotClass.gif" alt="GLSL In Teapot Class preview" loading="lazy">
         </div>
         <div class="card-body">
-          <div class="card-title">GLSLInTeapotClass.html</div>
-          <div class="card-desc">Using GLSL shaders in a class</div>
+          <div class="card-title">GLSL In Teapot Class</div>
+          <div class="card-desc">OOP Teapot class encapsulating per-instance Gooch shaders, Raycaster spawning, and fade-out lifecycle management.</div>
+          <div class="tag-list">
+            <span class="tag">GLSL</span>
+            <span class="tag">OOP</span>
+            <span class="tag">Raycaster</span>
+          </div>
         </div>
       </a>
     </div>

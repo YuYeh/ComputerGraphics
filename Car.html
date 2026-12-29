@@ -78,12 +78,76 @@
 			pointer-events: none;
 			z-index: 90;
 		}
+
+		.back-btn {
+			position: absolute;
+			top: 12px;
+			left: 16px;
+			padding: 5px 14px;
+			background: rgba(255, 255, 255, 0.2);
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+			border: 1px solid rgba(255, 255, 255, 0.35);
+			border-radius: 9999px;
+			color: #ffffff;
+			text-decoration: none;
+			font-size: 0.78rem;
+			font-weight: 600;
+			text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+			z-index: 100;
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+			user-select: none;
+			transition: all 0.25s ease;
+		}
+
+		.back-btn:hover {
+			background: rgba(255, 255, 255, 0.4);
+			border-color: #ffffff;
+			transform: translateY(-1px);
+		}
+
+		.controls-hud {
+			position: absolute;
+			bottom: 56px;
+			left: 16px;
+			padding: 8px 14px;
+			background: rgba(255, 255, 255, 0.2);
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+			border: 1px solid rgba(255, 255, 255, 0.35);
+			border-radius: 12px;
+			color: #ffffff;
+			font-size: 0.75rem;
+			z-index: 100;
+			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+			user-select: none;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+		}
+
+		kbd {
+			background: rgba(255, 255, 255, 0.25);
+			border: 1px solid rgba(255, 255, 255, 0.4);
+			border-radius: 4px;
+			padding: 1px 5px;
+			font-family: inherit;
+			font-weight: 600;
+			font-size: 0.7rem;
+			box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+		}
 	</style>
 </head>
 
 <body>
+	<a href="index.html" class="back-btn">← Gallery</a>
 	<div id="info">OBJ model, Kinematic Drive<br>Rectangle-Circle Intersection, Dual Viewports</div>
 	<div id="divider"></div>
+	<div id="controls-hud" class="controls-hud">
+		<span>🎮 Drive:</span>
+		<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd>
+	</div>
 	<div id="viewport-left" class="viewport-label">📷 Top-down View</div>
 	<div id="viewport-right" class="viewport-label">🏎️ 3rd Person View</div>
 
@@ -377,6 +441,8 @@
 
 			// 3rd Person View
 			renderer.setViewport(WW / 2 + 0.2, 0, WW / 2, HH);
+			camera3rd.aspect = (WW / 2) / HH;
+			camera3rd.updateProjectionMatrix();
 			renderer.setScissor(WW / 2 + 0.2, 0, WW / 2, HH);
 			renderer.clear();
 			renderer.render(scene, camera3rd);
