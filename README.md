@@ -1,45 +1,47 @@
-# Computer Graphics & WebGL Rendering Lab
+# Computer Graphics with Three.js
 
-[![Deploy static content to GitHub Pages](https://github.com/YuYeh/ComputerGraphics/actions/workflows/deploy.yml/badge.svg)](https://github.com/YuYeh/ComputerGraphics/actions/workflows/deploy.yml)
+[![Deploy to GitHub Pages](https://github.com/YuYeh/ComputerGraphics/actions/workflows/deploy.yml/badge.svg)](https://github.com/YuYeh/ComputerGraphics/actions/workflows/deploy.yml)
 
-本專案以 **Three.js / WebGL / GLSL** 實作 3D 渲染管線、自訂著色器、幾何碰撞偵測與空間互動體驗，並透過 GitHub Actions 自動部署至 GitHub Pages。
+以 **Three.js / WebGL / GLSL** 開發的 3D 電腦圖學與互動著色器作品，涵蓋階層建模、拋物線物理、幾何碰撞偵測、雙視窗渲染、即時光影互動與自訂 Shader。
 
-🔗 [**作品集首頁預覽 (GitHub Pages)**](https://yuyeh.github.io/ComputerGraphics/)
-
----
-
-## 🚀 技術亮點 (Technical Highlights)
-
-* **階層建模與物理模擬**：實作多關節階層模型（Tank）、重力拋物線彈道、`THREE.Clock` 時間驅動動畫，以及 PD 回授控制模擬燈光開關延遲。
-* **碰撞偵測與多視角渲染**：實作區域座標系下的 Rectangle-Circle 解析碰撞判定、`setScissorTest` 雙視窗分割畫面與雙鏡頭即時切換。
-* **自訂 GLSL 著色器**：實作 Gooch Shading (NPR)、Object / World / Eye 三種座標空間轉換，以及 Per-Vertex 與 Per-Pixel 著色對比。
-* **光影與空間互動**：整合雙聚光燈 `PCFSoftShadowMap`、OBJ/MTL 模型自動 `unitize()` 正規化，以及 Raycaster 3D 物件拾取與生命週期管理。
+[作品集首頁（GitHub Pages）](https://yuyeh.github.io/ComputerGraphics/)
 
 ---
 
-## 📂 作品導覽 (Project Gallery)
+## 技術重點
 
-| 作品與線上預覽 | 核心技術重點 | 互動操作 | 預覽 |
+* **階層建模與物理模擬**：建立多關節坦克模型（車身、砲塔、砲管），實作重力拋物線彈道（`Ball` 類別）、`THREE.Clock` 時間驅動動畫，以及 PD 回授控制模擬燈光開關延遲。
+* **模型載入、碰撞偵測與雙視窗**：以 `MTLLoader` / `OBJLoader` 載入並正規化外部模型（`unitize()`），在區域座標系下實作 Rectangle-Circle 碰撞判定，並透過 `setScissorTest` 呈現俯視與第三人稱雙視窗畫面。
+* **光影場景與空間互動**：整合雙聚光燈軟陰影（`PCFSoftShadowMap`）、以程式化幾何與外部 OBJ 模型建構書房場景，並以 `Raycaster` 實作 3D 遙控器按鈕拾取與物件動態生成。
+* **自訂 GLSL 著色器**：撰寫 Vertex / Fragment Shader 比較 Object / World / Eye 三種座標空間與 Per-Vertex / Per-Pixel 著色差異，並實作 Gooch Shading（NPR）與茶壺類別的透明度淡出生命週期。
+
+---
+
+## 作品列表
+
+| 作品與連結 | 核心技術 | 操作方式 | 預覽 |
 | :--- | :--- | :--- | :---: |
-| [**Clock Animation**](https://yuyeh.github.io/ComputerGraphics/Clock.html) | `THREE.Clock` 時間動畫、動態 `RingGeometry` 扇形重繪、3 種時鐘模式 | 點擊上方按鈕切換開始/暫停與顯示模式 | ![Clock](gifs/Clock.gif) |
-| [**Tank Battle**](https://yuyeh.github.io/ComputerGraphics/Tank.html) | 階層式建模、拋物線彈道（`Ball` 類別）、目標命中判定、雙鏡頭切換 | `WASD` 移動、`J/L` 砲塔、`I/K` 砲管、`Space` 發射、`Enter` 切視角 | ![Tank](gifs/Tank.gif) |
-| [**Smart Car Drive**](https://yuyeh.github.io/ComputerGraphics/Car.html) | OBJ/MTL 載入與 `unitize()`、運動學驅動、Rectangle-Circle 碰撞、雙視窗分割 | 方向鍵 `↑ ↓ ← →` 駕駛與轉向 | ![Car](gifs/Car.gif) |
-| [**Shadow Map Lighting**](https://yuyeh.github.io/ComputerGraphics/Shadowmap.html) | 雙聚光燈 `PCFSoftShadowMap`、OBJ 場景建模、Raycaster 拾取、PD 回授控制 | 點擊桌上遙控器按鈕切換房間主燈 / 檯燈 | ![Shadowmap](gifs/Shadowmap.gif) |
-| [**Basic GLSL Example**](https://yuyeh.github.io/ComputerGraphics/BasicGLSLExample.html) | 自訂 Vertex / Fragment Shader、三座標系轉換、Per-Vertex/Pixel 對比、Gooch Shading | 上方下拉選單切換座標空間與著色模式 | ![BasicGLSL](gifs/BasicGLSL.gif) |
-| [**GLSL In Teapot Class**](https://yuyeh.github.io/ComputerGraphics/GLSLInTeapotClass.html) | OOP `Teapot` 類別封裝獨立 `ShaderMaterial`、Raycaster 生成與淡出回收 | 點擊地板生成茶壺；點擊茶壺暫停/繼續旋轉 | ![GLSLInTeapotClass](gifs/GLSLInTeapotClass.gif) |
+| [**Clock Animation**](https://yuyeh.github.io/ComputerGraphics/Clock.html) | `THREE.Clock` 計時動畫、動態 `RingGeometry` 扇形重繪、三種時鐘模式 | 上方按鈕切換開始/暫停與顯示模式（Quartz / Sector / Clock + Sector） | <img src="gifs/Clock.gif" width="220" alt="Clock Animation"> |
+| [**Tank Battle**](https://yuyeh.github.io/ComputerGraphics/Tank.html) | 階層式坦克建模、重力拋物線砲彈、靶位命中判定、雙鏡頭切換 | `WASD` 移動、`J`/`L` 轉砲塔、`I`/`K` 調仰角、`Space` 發射、`Enter` 切視角 | <img src="gifs/Tank.gif" width="220" alt="Tank Battle"> |
+| [**Smart Car Drive**](https://yuyeh.github.io/ComputerGraphics/Car.html) | OBJ/MTL 模型載入與 `unitize()`、運動學轉向、Rectangle-Circle 碰撞、左右分割雙視窗 | 方向鍵 `↑`/`↓`/`←`/`→` 控制加減速與轉向 | <img src="gifs/Car.gif" width="220" alt="Smart Car Drive"> |
+| [**Shadow Map Lighting**](https://yuyeh.github.io/ComputerGraphics/Shadowmap.html) | 雙聚光燈 `PCFSoftShadowMap`、OBJ 書房場景、Raycaster 拾取、PD 回授控制 | 點擊桌上遙控器按鈕切換房間主燈（青色）與檯燈（洋紅） | <img src="gifs/Shadowmap.gif" width="220" alt="Shadow Map Lighting"> |
+| [**Basic GLSL Example**](https://yuyeh.github.io/ComputerGraphics/BasicGLSLExample.html) | 自訂 Vertex / Fragment Shader、三座標系轉換、Per-Vertex/Pixel 對比、Gooch Shading | 上方下拉選單即時切換座標系、著色方式與 Gooch 茶壺模式 | <img src="gifs/BasicGLSL.gif" width="220" alt="Basic GLSL Example"> |
+| [**GLSL In Teapot Class**](https://yuyeh.github.io/ComputerGraphics/GLSLInTeapotClass.html) | OOP `Teapot` 類別封裝獨立 `ShaderMaterial`、Raycaster 點擊生成與淡出回收 | 點擊地板生成新茶壺；點擊茶壺暫停/繼續旋轉與生命週期 | <img src="gifs/GLSLInTeapotClass.gif" width="220" alt="GLSL In Teapot Class"> |
 
 ---
 
-## 📈 未來優化方向 (Future Roadmap)
+## Roadmap
 
-- [x] **CI/CD 與介面現代化**：導入 GitHub Actions 自動部署、響應式 CSS Grid 首頁、ES6+ 語法與預覽 GIF 壓縮。
-- [ ] **架構與版本統一**：統一 Three.js 版本，並將核心邏輯從 HTML 抽離封裝為 ES Modules (ESM)。
-- [ ] **渲染效能優化**：導入 `InstancedMesh` 減少重複物件的渲染開銷 (Draw Calls)。
-- [ ] **模型資源最佳化**：將高容量 OBJ 模型（如 `stay.obj`）轉換為壓縮後的 `.glb` 格式以提升載入速度。
+- [x] 導入 GitHub Actions 自動部署至 GitHub Pages
+- [x] 壓縮預覽 GIF 至 5 MB 以內，改善載入速度
+- [x] 重構作品集首頁卡片版面並為各互動子頁加上返回首頁導覽與操作提示
+- [ ] 統一各作品 Three.js 版本，並將核心邏輯抽離封裝為 ES Modules
+- [ ] 將大型 OBJ 模型（如 `resources/stay.obj`）轉為壓縮 `.glb` 以提升載入速度
+- [ ] 導入 `InstancedMesh` 減少重複物件（如動態生成茶壺）的 Draw Calls
 
 ---
 
-## 📬 聯絡資訊
+## 聯絡方式
 
 * **GitHub**：[YuYeh](https://github.com/YuYeh)
 * **Email**：[kevinyytsai12@gmail.com](mailto:kevinyytsai12@gmail.com)
