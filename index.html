@@ -1,287 +1,359 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Computer Graphics &amp; WebGL Lab</title>
-  <style>
-    :root {
-      --bg-color: #0f172a;
-      --card-bg: #1e293b;
-      --card-border: #334155;
-      --primary-color: #38bdf8;
-      --text-main: #f8fafc;
-      --text-sub: #94a3b8;
-    }
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Computer Graphics with Three.js</title>
+	<style>
+		:root {
+			--bg-color: #f4f6f8;
+			--card-bg: #ffffff;
+			--card-border: #dde3ea;
+			--card-hover-border: #1e3a5f;
+			--card-hover-shadow: 0 10px 24px -12px rgba(30, 58, 95, 0.16);
+			--primary-color: #1e3a5f;
+			--text-main: #0f172a;
+			--text-sub: #475569;
+			--muted: #64748b;
+			--tag-bg: #eef2f6;
+			--tag-border: #d8e0ea;
+			--tag-text: #334155;
+			--media-bg: #e2e8f0;
+			--accent-bar: #1e3a5f;
+		}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
 
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 2.5rem 1rem 3rem;
-      min-height: 100vh;
-    }
+		body {
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+			background-color: var(--bg-color);
+			color: var(--text-main);
+			line-height: 1.6;
+			padding: 3rem 1.25rem 4rem;
+			min-height: 100vh;
+		}
 
-    header {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 3rem;
-    }
+		header {
+			max-width: 1200px;
+			margin: 0 auto 2.5rem;
+			padding-bottom: 1.5rem;
+			border-bottom: 1px solid var(--card-border);
+		}
 
-    h1 {
-      font-size: 2.15rem;
-      margin-bottom: 0.6rem;
-      background: linear-gradient(to right, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+		header::before {
+			content: "";
+			display: block;
+			width: 44px;
+			height: 3px;
+			border-radius: 999px;
+			background: var(--accent-bar);
+			margin-bottom: 1rem;
+		}
 
-    .subtitle {
-      color: var(--text-sub);
-      font-size: 1rem;
-      margin-bottom: 1rem;
-    }
+		header h1 {
+			font-size: clamp(1.9rem, 3.5vw, 2.35rem);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			margin-bottom: 0.5rem;
+		}
 
-    .author-links {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      color: var(--text-sub);
-      font-size: 0.92rem;
-    }
+		.subtitle {
+			color: var(--text-sub);
+			font-size: 0.98rem;
+			max-width: 680px;
+			margin-bottom: 1.1rem;
+		}
 
-    .author-links a {
-      color: var(--primary-color);
-      text-decoration: none;
-      padding: 0.25rem 0.75rem;
-      border-radius: 9999px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
-    }
+		.author-links {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 0.65rem;
+			color: var(--text-sub);
+			font-size: 0.9rem;
+		}
 
-    .author-links a:hover {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--primary-color);
-      transform: translateY(-1px);
-    }
+		.author-links a {
+			color: var(--primary-color);
+			text-decoration: none;
+			padding: 0.24rem 0.72rem;
+			border-radius: 9999px;
+			background: var(--card-bg);
+			border: 1px solid var(--card-border);
+			transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+		}
 
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+		.author-links a:hover {
+			border-color: var(--primary-color);
+			transform: translateY(-1px);
+		}
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.75rem;
-    }
+		main {
+			max-width: 1200px;
+			margin: 0 auto;
+		}
 
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 0.75rem;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      text-decoration: none;
-      color: inherit;
-    }
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+			gap: 1.75rem;
+		}
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px -10px rgba(56, 189, 248, 0.25);
-      border-color: var(--primary-color);
-    }
+		.card {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			background-color: var(--card-bg);
+			border: 1px solid var(--card-border);
+			border-radius: 0.4rem;
+			overflow: hidden;
+			cursor: pointer;
+			transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+		}
 
-    .card-img-wrapper {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      background-color: #000;
-    }
+		.card:hover {
+			transform: translateY(-3px);
+			box-shadow: var(--card-hover-shadow);
+			border-color: var(--card-hover-border);
+		}
 
-    .card-img-wrapper.contain {
-      background-color: #1d65a6;
-    }
+		.card:hover .card-title {
+			color: var(--primary-color);
+		}
 
-    .card-img-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.3s ease;
-    }
+		.stretched-link::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+		}
 
-    .card-img-wrapper.contain img {
-      object-fit: contain;
-    }
+		.media {
+			position: relative;
+			display: block;
+			width: 100%;
+			aspect-ratio: 10 / 9;
+			background-color: var(--media-bg);
+			overflow: hidden;
+			border-bottom: 1px solid var(--card-border);
+		}
 
-    .card:hover .card-img-wrapper img {
-      transform: scale(1.03);
-    }
+		.media.contain {
+			background-color: #1d65a6;
+		}
 
-    .card-body {
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
+		.media img {
+			width: 100%;
+			height: 100%;
+			display: block;
+			object-fit: cover;
+			transition: transform 0.3s ease;
+		}
 
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--primary-color);
-      margin-bottom: 0.4rem;
-    }
+		.media.contain img {
+			object-fit: contain;
+		}
 
-    .card-desc {
-      font-size: 0.92rem;
-      color: var(--text-sub);
-      flex-grow: 1;
-      margin-bottom: 0.9rem;
-    }
+		.card:hover .media img {
+			transform: scale(1.03);
+		}
 
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
+		.card-body {
+			display: flex;
+			flex-direction: column;
+			flex-grow: 1;
+			padding: 1.25rem;
+		}
 
-    .tag {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: #cbd5e1;
-      background: rgba(148, 163, 184, 0.14);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      border-radius: 9999px;
-      padding: 0.15rem 0.6rem;
-    }
-  </style>
+		.card-meta {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 0.35rem;
+		}
+
+		.card-index {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 0.78rem;
+			letter-spacing: 0.06em;
+			color: var(--muted);
+		}
+
+		.card-kind {
+			font-size: 0.72rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			color: var(--muted);
+		}
+
+		.card-title {
+			font-size: 1.15rem;
+			font-weight: 600;
+			color: var(--text-main);
+			margin-bottom: 0.45rem;
+			transition: color 0.2s ease;
+		}
+
+		.card-title a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		.card-desc {
+			font-size: 0.92rem;
+			color: var(--text-sub);
+			flex-grow: 1;
+			margin-bottom: 0.95rem;
+		}
+
+		.tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.4rem;
+		}
+
+		.tag {
+			font-size: 0.74rem;
+			font-weight: 500;
+			color: var(--tag-text);
+			background: var(--tag-bg);
+			border: 1px solid var(--tag-border);
+			border-radius: 9999px;
+			padding: 0.15rem 0.6rem;
+		}
+	</style>
 </head>
-
 <body>
+	<header>
+		<h1>Computer Graphics with Three.js</h1>
+		<p class="subtitle">Interactive 3D rendering, physics, lighting, and custom GLSL shader demos built with Three.js and WebGL.</p>
+		<div class="author-links">
+			<span>蔡育曄 (YuYeh)</span>
+			<a href="https://github.com/YuYeh/ComputerGraphics" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+			<a href="mailto:kevinyytsai12@gmail.com">Contact Email</a>
+		</div>
+	</header>
 
-  <header>
-    <h1>Computer Graphics &amp; WebGL Lab</h1>
-    <p class="subtitle">Interactive 3D Rendering, GLSL Shaders &amp; Physics Demos built with Three.js</p>
-    <div class="author-links">
-      <span>蔡育曄 (YuYeh)</span>
-      <a href="https://github.com/YuYeh/ComputerGraphics" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-      <a href="mailto:kevinyytsai12@gmail.com">Contact Email</a>
-    </div>
-  </header>
+	<main>
+		<section class="grid">
+			<article class="card">
+				<div class="media contain">
+					<img src="gifs/Clock.gif" alt="Clock Animation preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">01</span>
+						<span class="card-kind">Animation</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="Clock.html">Clock Animation</a></h2>
+					<p class="card-desc">Time-based 3D clock with Quartz, dynamic sector sweep, and combined display modes.</p>
+					<div class="tags">
+						<span class="tag">THREE.Clock</span>
+						<span class="tag">RingGeometry</span>
+						<span class="tag">Animation</span>
+					</div>
+				</div>
+			</article>
 
-  <main>
-    <div class="grid">
-      <!-- Clock -->
-      <a href="Clock.html" class="card">
-        <div class="card-img-wrapper contain">
-          <img src="gifs/Clock.gif" alt="Clock Animation preview" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-title">Clock Animation</div>
-          <div class="card-desc">Time-based 3D clock with Quartz, dynamic sector sweep, and combined display modes.</div>
-          <div class="tag-list">
-            <span class="tag">THREE.Clock</span>
-            <span class="tag">RingGeometry</span>
-            <span class="tag">Animation</span>
-          </div>
-        </div>
-      </a>
+			<article class="card">
+				<div class="media">
+					<img src="gifs/Tank.gif" alt="Tank Battle preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">02</span>
+						<span class="card-kind">Hierarchical</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="Tank.html">Tank Battle</a></h2>
+					<p class="card-desc">Articulated tank with hierarchical turret-cannon controls, parabolic gravity shells, target hit detection, and dual camera views.</p>
+					<div class="tags">
+						<span class="tag">Hierarchical Model</span>
+						<span class="tag">Ballistics</span>
+						<span class="tag">Dual Camera</span>
+					</div>
+				</div>
+			</article>
 
-      <!-- Tank -->
-      <a href="Tank.html" class="card">
-        <div class="card-img-wrapper">
-          <img src="gifs/Tank.gif" alt="Tank Battle preview" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-title">Tank Battle</div>
-          <div class="card-desc">Hierarchical turret-cannon modeling, gravity projectile ballistics, and dual camera switching.</div>
-          <div class="tag-list">
-            <span class="tag">Hierarchical Model</span>
-            <span class="tag">Ballistics</span>
-            <span class="tag">Dual Camera</span>
-          </div>
-        </div>
-      </a>
+			<article class="card">
+				<div class="media">
+					<img src="gifs/Car.gif" alt="Smart Car Drive preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">03</span>
+						<span class="card-kind">Vehicle</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="Car.html">Smart Car Drive</a></h2>
+					<p class="card-desc">Normalized OBJ/MTL car with kinematic driving, Rectangle-Circle obstacle collision detection, and split-screen top/3rd-person viewports.</p>
+					<div class="tags">
+						<span class="tag">OBJ / MTL</span>
+						<span class="tag">Collision</span>
+						<span class="tag">Dual Viewports</span>
+					</div>
+				</div>
+			</article>
 
-      <!-- Car -->
-      <a href="Car.html" class="card">
-        <div class="card-img-wrapper">
-          <img src="gifs/Car.gif" alt="Smart Car Drive preview" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-title">Smart Car Drive</div>
-          <div class="card-desc">OBJ/MTL vehicle loading, kinematic steering, Rectangle-Circle collision detection, and split-screen viewports.</div>
-          <div class="tag-list">
-            <span class="tag">OBJ/MTL</span>
-            <span class="tag">Collision</span>
-            <span class="tag">Dual Viewports</span>
-          </div>
-        </div>
-      </a>
+			<article class="card">
+				<div class="media">
+					<img src="gifs/Shadowmap.gif" alt="Shadow Map Lighting preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">04</span>
+						<span class="card-kind">Lighting</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="Shadowmap.html">Shadow Map Lighting</a></h2>
+					<p class="card-desc">Interactive 3D study room with dual spotlights, soft shadows, Raycaster remote buttons, and PD switch control.</p>
+					<div class="tags">
+						<span class="tag">PCFSoftShadowMap</span>
+						<span class="tag">Raycaster</span>
+						<span class="tag">PD Control</span>
+					</div>
+				</div>
+			</article>
 
-      <!-- Shadowmap -->
-      <a href="Shadowmap.html" class="card">
-        <div class="card-img-wrapper">
-          <img src="gifs/Shadowmap.gif" alt="Shadow Map Lighting preview" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-title">Shadow Map Lighting</div>
-          <div class="card-desc">Interactive 3D study room with dual spotlights, soft shadows, Raycaster remote buttons, and PD switch control.</div>
-          <div class="tag-list">
-            <span class="tag">PCFSoftShadowMap</span>
-            <span class="tag">Raycaster</span>
-            <span class="tag">PD Control</span>
-          </div>
-        </div>
-      </a>
+			<article class="card">
+				<div class="media">
+					<img src="gifs/BasicGLSL.gif" alt="Basic GLSL Example preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">05</span>
+						<span class="card-kind">GLSL Shader</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="BasicGLSLExample.html">Basic GLSL Example</a></h2>
+					<p class="card-desc">Custom vertex and fragment shaders comparing Object, World, and Eye coordinates, Per-Vertex vs. Per-Pixel coloring, and Gooch shading.</p>
+					<div class="tags">
+						<span class="tag">GLSL Shader</span>
+						<span class="tag">Gooch Shading</span>
+						<span class="tag">Coordinates</span>
+					</div>
+				</div>
+			</article>
 
-      <!-- BasicGLSLExample -->
-      <a href="BasicGLSLExample.html" class="card">
-        <div class="card-img-wrapper">
-          <img src="gifs/BasicGLSL.gif" alt="Basic GLSL Example preview" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-title">Basic GLSL Example</div>
-          <div class="card-desc">Custom vertex &amp; fragment shaders comparing Object/World/Eye coordinates, Per-Vertex vs. Per-Pixel, and Gooch shading.</div>
-          <div class="tag-list">
-            <span class="tag">GLSL Shader</span>
-            <span class="tag">Gooch Shading</span>
-            <span class="tag">Coordinates</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- GLSLInTeapotClass -->
-      <a href="GLSLInTeapotClass.html" class="card">
-        <div class="card-img-wrapper">
-          <img src="gifs/GLSLInTeapotClass.gif" alt="GLSL In Teapot Class preview" loading="lazy">
-        </div>
-        <div class="card-body">
-          <div class="card-title">GLSL In Teapot Class</div>
-          <div class="card-desc">OOP Teapot class encapsulating per-instance Gooch shaders, Raycaster spawning, and fade-out lifecycle management.</div>
-          <div class="tag-list">
-            <span class="tag">GLSL</span>
-            <span class="tag">OOP</span>
-            <span class="tag">Raycaster</span>
-          </div>
-        </div>
-      </a>
-    </div>
-  </main>
+			<article class="card">
+				<div class="media">
+					<img src="gifs/GLSLInTeapotClass.gif" alt="GLSL In Teapot Class preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">06</span>
+						<span class="card-kind">Shader OOP</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="GLSLInTeapotClass.html">GLSL In Teapot Class</a></h2>
+					<p class="card-desc">Modular Teapot class with custom Gooch shaders, click-to-spawn Raycaster picking, and interactive fade-out animations.</p>
+					<div class="tags">
+						<span class="tag">GLSL</span>
+						<span class="tag">OOP</span>
+						<span class="tag">Raycaster</span>
+					</div>
+				</div>
+			</article>
+		</section>
+	</main>
 </body>
-
 </html>
