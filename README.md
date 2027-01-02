@@ -4,7 +4,7 @@
 
 以 **Three.js / WebGL / GLSL** 開發的 3D 電腦圖學與互動著色器作品，涵蓋階層建模、拋物線物理、幾何碰撞偵測、雙視窗渲染、即時光影互動與自訂 Shader。
 
-[作品集首頁（GitHub Pages）](https://yuyeh.github.io/ComputerGraphics/)
+[線上展示（GitHub Pages）](https://yuyeh.github.io/ComputerGraphics/)
 
 ---
 
@@ -35,7 +35,8 @@
 - [x] 導入 GitHub Actions 自動部署至 GitHub Pages
 - [x] 壓縮預覽 GIF 至 5 MB 以內，改善載入速度
 - [x] 重構作品集首頁卡片版面並為各互動子頁加上返回首頁導覽與操作提示
-- [ ] 統一各作品 Three.js 版本，並將核心邏輯抽離封裝為 ES Modules
+- [x] 統一各作品至 Three.js `r128`，並修復 API 相容性問題
+- [ ] 將核心邏輯從 HTML 抽離封裝為 ES Modules
 - [ ] 將大型 OBJ 模型（如 `resources/stay.obj`）轉為壓縮 `.glb` 以提升載入速度
 - [ ] 導入 `InstancedMesh` 減少重複物件（如動態生成茶壺）的 Draw Calls
 
