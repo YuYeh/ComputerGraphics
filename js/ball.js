@@ -26,6 +26,8 @@ class Ball {
   }
   start() {
 		this.stopped =false;
-	this.vel.set(cannon.getWorldPosition().x-turn.getWorldPosition().x,cannon.getWorldPosition().y-turn.getWorldPosition().y,cannon.getWorldPosition().z-turn.getWorldPosition().z).normalize().multiplyScalar(35);
+	const cannonPos = cannon.getWorldPosition(new THREE.Vector3());
+	const turnPos = turn.getWorldPosition(new THREE.Vector3());
+	this.vel.set(cannonPos.x - turnPos.x, cannonPos.y - turnPos.y, cannonPos.z - turnPos.z).normalize().multiplyScalar(35);
 	}
 }

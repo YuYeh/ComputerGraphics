@@ -141,10 +141,10 @@
 		<div class="hud-row"><span>Magenta Button:</span> Toggle Desk Lamp</div>
 	</div>
 
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-	<script src="https://unpkg.com/three@0.130/examples/js/controls/OrbitControls.js"></script>
-	<script src="https://unpkg.com/three@0.130/examples/js/loaders/MTLLoader.js"></script>
-	<script src="https://unpkg.com/three@0.130/examples/js/loaders/OBJLoader.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/MTLLoader.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
 	<script src="js/button.js"></script>
 
 	<script>
@@ -312,8 +312,6 @@
 			const material = new THREE.MeshPhongMaterial({ map: wood });
 			const legMaterial = new THREE.MeshPhongMaterial({ map: leg });
 			const legMaterial2 = new THREE.MeshPhongMaterial({ map: leg2 });
-			const singleMaterial = new THREE.MultiMaterial(singleLocker);
-			const doubleMaterial = new THREE.MultiMaterial(doubleLocker);
 			const base = new THREE.Mesh(new THREE.BoxGeometry(80, 3, 40), material);
 			base.position.y = 44.5;
 			desk.add(base);
@@ -329,10 +327,10 @@
 			const base5 = base4.clone();
 			base5.position.x = -27;
 			desk.add(base5);
-			const locker = new THREE.Mesh(new THREE.BoxGeometry(24, 20, 40), singleMaterial);
+			const locker = new THREE.Mesh(new THREE.BoxGeometry(24, 20, 40), singleLocker);
 			locker.position.set(27, 27, 0);
 			desk.add(locker);
-			const locker2 = new THREE.Mesh(new THREE.BoxGeometry(24, 20, 40), doubleMaterial);
+			const locker2 = new THREE.Mesh(new THREE.BoxGeometry(24, 20, 40), doubleLocker);
 			locker2.position.set(-27, 27, 0);
 			desk.add(locker2);
 

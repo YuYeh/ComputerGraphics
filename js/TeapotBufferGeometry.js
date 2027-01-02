@@ -49,7 +49,11 @@
  *
  */
 
-THREE.TeapotBufferGeometry = function ( size, segments, bottom, lid, body, fitLid, blinn ) {
+THREE.TeapotBufferGeometry = class TeapotBufferGeometry extends THREE.BufferGeometry {
+
+	constructor( size, segments, bottom, lid, body, fitLid, blinn ) {
+
+		super();
 
 	// 32 * 4 * 4 Bezier spline patches
 	var teapotPatches = [
@@ -386,8 +390,6 @@ THREE.TeapotBufferGeometry = function ( size, segments, bottom, lid, body, fitLi
 		1.5, - 0.84, 0.075
 	];
 
-	THREE.BufferGeometry.call( this );
-
 	size = size || 50;
 
 	// number of segments per patch
@@ -708,8 +710,6 @@ THREE.TeapotBufferGeometry = function ( size, segments, bottom, lid, body, fitLi
 
 	this.computeBoundingSphere();
 
+	}
+
 };
-
-
-THREE.TeapotBufferGeometry.prototype = Object.create( THREE.BufferGeometry.prototype );
-THREE.TeapotBufferGeometry.prototype.constructor = THREE.TeapotBufferGeometry;

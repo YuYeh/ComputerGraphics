@@ -1,7 +1,7 @@
 class Button {
   constructor(color, name) {
     this.on = false;
-    this.hsl = color.getHSL();
+    this.hsl = color.getHSL({ h: 0, s: 0, l: 0 });
     this.obj = this.makeButton(name);
   }
 
