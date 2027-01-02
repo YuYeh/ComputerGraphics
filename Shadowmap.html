@@ -364,7 +364,7 @@
 			renderer.setClearColor(0x404040);
 
 			document.body.appendChild(renderer.domElement);
-			document.addEventListener('mousedown', onDocumentMouseDown, false);
+			renderer.domElement.addEventListener('pointerdown', onDocumentMouseDown, false);
 
 			camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 1, 10000);
 			camera.position.set(40, 150, 150);
@@ -629,7 +629,6 @@
 		}
 
 		function onDocumentMouseDown(event) {
-			event.preventDefault();
 			mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
 			mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 

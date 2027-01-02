@@ -221,7 +221,7 @@
 
       raycaster = new THREE.Raycaster();
       window.addEventListener('resize', onWindowResize, false);
-      document.addEventListener('mousedown', onDocumentMouseDown, false);
+      renderer.domElement.addEventListener('pointerdown', onDocumentMouseDown, false);
     }
 
     function onWindowResize() {
@@ -239,7 +239,6 @@
       // each record as
       // [ { distance, point, face, faceIndex, object }, ... ]
 
-      event.preventDefault();
       mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
       mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
 
